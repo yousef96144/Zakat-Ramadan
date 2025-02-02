@@ -1,0 +1,6 @@
+framework module Pods_Zakat_Ramadan {
+  umbrella header "Pods-Zakat Ramadan-umbrella.h"
+
+  export *
+  module * { export * }
+}
