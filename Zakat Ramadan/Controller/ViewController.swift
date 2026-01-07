@@ -20,6 +20,8 @@ class ViewController: UIViewController {
     
     var personarray = [Persons]()
     var oneperson:Persons?
+    
+    
     override func viewDidLoad() {
         super.viewDidLoad()
         view.gestureRecognizers = .none
