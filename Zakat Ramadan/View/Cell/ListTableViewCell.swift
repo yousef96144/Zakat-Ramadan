@@ -6,7 +6,8 @@
 //
 
 import UIKit
-protocol deletePerson{
+
+protocol ListTableViewCellDelegate: AnyObject {
     func deletePerson(id:String)
 }
 class ListTableViewCell: UITableViewCell {
@@ -17,10 +18,10 @@ class ListTableViewCell: UITableViewCell {
     
     @IBOutlet weak var idnumcard: UILabel!
     @IBOutlet weak var namelabel: UILabel!
-    private var delegate:deletePerson?
+    private weak var delegate: ListTableViewCellDelegate?
     private var id: String?
     
-    func configure(delegate:deletePerson,id:String,name: String,order:String){
+    func configure(delegate: ListTableViewCellDelegate, id: String, name: String, order: String){
         self.delegate = delegate
         self.id = id
         self.idnumcard.text = id

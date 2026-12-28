@@ -124,12 +124,12 @@ final class IDCardScanner: NSObject, DataScannerViewControllerDelegate {
     ) {
         guard dataScanner === scanner, case .text(let text) = item else { return }
         if field == .name {
-            if let name = Self.name(in: text.transcript) {
+            if let name = IDCardTextParser.name(in: text.transcript) {
                 finish(with: name)
             }
             return
         }
-        let candidates = Self.idNumbers(in: text.transcript)
+        let candidates = IDCardTextParser.idNumbers(in: text.transcript)
         guard candidates.count == 1, let number = candidates.first else { return }
         finish(with: number)
     }
@@ -171,14 +171,14 @@ final class IDCardScanner: NSObject, DataScannerViewControllerDelegate {
             return text
         }
         if field == .name {
-            let names = Set(textItems.compactMap { Self.name(in: $0.transcript) })
+            let names = Set(textItems.compactMap { IDCardTextParser.name(in: $0.transcript) })
             if names.count == 1, let name = names.first, name.contains(" ") {
                 finish(with: name)
             }
             return
         }
 
-        let candidates = Set(textItems.flatMap { Self.idNumbers(in: $0.transcript) })
+        let candidates = Set(textItems.flatMap { IDCardTextParser.idNumbers(in: $0.transcript) })
         if candidates.isEmpty {
             let groupedCandidates = Self.adjacentIDNumbers(in: textItems)
             if groupedCandidates.count == 1, let number = groupedCandidates.first {
@@ -188,22 +188,6 @@ final class IDCardScanner: NSObject, DataScannerViewControllerDelegate {
         }
         guard candidates.count == 1, let number = candidates.first else { return }
         finish(with: number)
-    }
-
-    private static func name(in text: String) -> String? {
-        let name = text.split(whereSeparator: \.isWhitespace).joined(separator: " ")
-        guard name.contains(where: \.isLetter),
-              name.wholeMatch(of: #/[\p{L}\p{M}\p{Cf} .’'\-]+/#) != nil else { return nil }
-        return name
-    }
-
-    private static func idNumbers(in text: String) -> [String] {
-        let pattern = #/\p{Nd}[\p{Nd}\p{Zs}\p{Cf}]*/#
-        return text.matches(of: pattern).compactMap { match in
-            let digits = match.output.compactMap(\.wholeNumberValue)
-            guard digits.count == 14 else { return nil }
-            return digits.map { String($0) }.joined()
-        }
     }
 
     private static func adjacentIDNumbers(in items: [RecognizedItem.Text]) -> Set<String> {

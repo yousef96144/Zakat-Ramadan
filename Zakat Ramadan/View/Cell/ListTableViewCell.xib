@@ -1,0 +1,94 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+  <device id="retina6_12" orientation="portrait" appearance="light" />
+  <dependencies>
+    <deployment identifier="iOS" />
+    <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407" />
+    <capability name="Image references" minToolsVersion="12.0" />
+    <capability name="Safe area layout guides" minToolsVersion="9.0" />
+    <capability name="System colors in document resources" minToolsVersion="11.0" />
+    <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0" />
+  </dependencies>
+  <objects>
+    <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="NSObject" />
+    <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder" />
+    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="ListCell" id="34c-2N-hfz" customClass="ListTableViewCell" customModule="Zakat_Ramadan" customModuleProvider="target">
+      <rect key="frame" x="0.0" y="0.0" width="393" height="116" />
+      <autoresizingMask key="autoresizingMask" />
+      <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="34c-2N-hfz" id="mxs-7h-HVX">
+        <rect key="frame" x="0.0" y="0.0" width="393" height="116" />
+        <autoresizingMask key="autoresizingMask" />
+        <subviews>
+          <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="OxW-Nl-i04">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="116" />
+            <subviews>
+              <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="1" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Jey-I7-efW">
+                <rect key="frame" x="0.0" y="38.333333333333329" width="39.333333333333336" height="39.333333333333329" />
+                <constraints>
+                  <constraint firstAttribute="width" secondItem="Jey-I7-efW" secondAttribute="height" multiplier="1:1" id="xkX-FX-Pgs" />
+                </constraints>
+                <fontDescription key="fontDescription" type="boldSystem" pointSize="20" />
+                <nil key="textColor" />
+                <nil key="highlightedColor" />
+              </label>
+              <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillEqually" spacing="1" translatesAutoresizingMaskIntoConstraints="NO" id="Z7C-y9-LIN">
+                <rect key="frame" x="49.333333333333343" y="0.6666666666666643" width="294.33333333333326" height="115" />
+                <subviews>
+                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="iHZ-fO-sOR">
+                    <rect key="frame" x="0.0" y="0.0" width="294.33333333333331" height="57" />
+                    <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20" />
+                    <nil key="textColor" />
+                    <nil key="highlightedColor" />
+                  </label>
+                  <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="SSe-2h-IeC">
+                    <rect key="frame" x="0.0" y="58" width="294.33333333333331" height="57" />
+                    <fontDescription key="fontDescription" type="system" pointSize="18" />
+                    <nil key="textColor" />
+                    <nil key="highlightedColor" />
+                  </label>
+                </subviews>
+              </stackView>
+              <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="V1D-KK-KhT">
+                <rect key="frame" x="353.66666666666669" y="38.333333333333329" width="39.333333333333314" height="39.333333333333329" />
+                <constraints>
+                  <constraint firstAttribute="width" secondItem="V1D-KK-KhT" secondAttribute="height" multiplier="1:1" id="93E-wY-7Xl" />
+                </constraints>
+                <color key="tintColor" systemColor="labelColor" />
+                <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0" />
+                <state key="normal" image="trash.slash.fill" catalog="system" />
+                <buttonConfiguration key="configuration" style="plain">
+                  <imageReference key="image" image="trash.slash.fill" catalog="system" symbolScale="medium" />
+                  <preferredSymbolConfiguration key="preferredSymbolConfigurationForImage" scale="large" weight="semibold" />
+                </buttonConfiguration>
+                <connections>
+                  <action selector="deleteDidPressed:" destination="34c-2N-hfz" eventType="touchUpInside" id="g0V-If-2Vu" />
+                </connections>
+              </button>
+            </subviews>
+            <constraints>
+              <constraint firstItem="V1D-KK-KhT" firstAttribute="width" secondItem="OxW-Nl-i04" secondAttribute="width" multiplier="0.1" id="IDl-Ky-46I" />
+            </constraints>
+          </stackView>
+        </subviews>
+        <constraints>
+          <constraint firstItem="Jey-I7-efW" firstAttribute="width" secondItem="mxs-7h-HVX" secondAttribute="width" multiplier="0.1" id="Cf4-Zd-rtc" />
+          <constraint firstAttribute="trailing" secondItem="OxW-Nl-i04" secondAttribute="trailing" id="RAD-tU-CDZ" />
+          <constraint firstItem="OxW-Nl-i04" firstAttribute="leading" secondItem="mxs-7h-HVX" secondAttribute="leading" id="UPy-rD-7gf" />
+          <constraint firstItem="OxW-Nl-i04" firstAttribute="top" secondItem="mxs-7h-HVX" secondAttribute="top" id="jiy-5d-8uj" />
+          <constraint firstAttribute="bottom" secondItem="OxW-Nl-i04" secondAttribute="bottom" id="pLe-2M-al8" />
+        </constraints>
+      </tableViewCellContentView>
+      <connections>
+        <outlet property="idlabel" destination="Jey-I7-efW" id="OPS-fL-Wf8" />
+        <outlet property="idnumcard" destination="SSe-2h-IeC" id="wcu-HN-twi" />
+        <outlet property="namelabel" destination="iHZ-fO-sOR" id="MFZ-w7-7F0" />
+      </connections>
+    </tableViewCell>
+  </objects>
+  <resources>
+    <image name="trash.slash.fill" catalog="system" width="110" height="128" />
+    <systemColor name="labelColor">
+      <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace" />
+    </systemColor>
+  </resources>
+</document>

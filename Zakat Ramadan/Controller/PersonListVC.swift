@@ -1,18 +1,18 @@
 //
-//  ListViewController.swift
+//  PersonListVC.swift
 //  Zakat Ramadan
 //
 //  Created by yousef Elaidy on 13/02/2024.
 //
 
 import UIKit
-class ListViewController: UIViewController {
+class PersonListVC: UIViewController {
 
     private var loadTask: Task<Void, Never>?
     private var isDeleting = false
     private let loader = UIActivityIndicatorView(style: .large)
 
-    @IBOutlet weak var ListTableView: UITableView!
+    @IBOutlet weak var listTableView: UITableView!
     @IBOutlet weak var totalLabel: UILabel!
     
     private var list: [PersonRecord] = []
@@ -21,8 +21,16 @@ class ListViewController: UIViewController {
         super.viewDidLoad()
         
         loader.installCentered(in: view)
-        ListTableView.delegate = self
-        ListTableView.dataSource = self
+        navigationItem.title = "القائمة"
+        navigationItem.rightBarButtonItem = UIBarButtonItem(
+            barButtonSystemItem: .trash, target: self, action: #selector(rightBarButtonItem(_:))
+        )
+        let nib = UINib(nibName: "ListTableViewCell", bundle: nil)
+        listTableView.register(nib, forCellReuseIdentifier: ListTableViewCell.identifier)
+        listTableView.rowHeight = UITableView.automaticDimension
+        listTableView.estimatedRowHeight = 116
+        listTableView.delegate = self
+        listTableView.dataSource = self
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -48,11 +56,11 @@ class ListViewController: UIViewController {
                 }
             }
             do {
-                let people = try await PersonStore.shared.fetchPeople()
+                let people = try await FirebaseService.shared.fetchPeople()
                 guard !Task.isCancelled, let self else { return }
                 list = people
                 totalLabel.text = String(people.count)
-                ListTableView.reloadData()
+                listTableView.reloadData()
             } catch {
                 guard !Task.isCancelled else { return }
                 self?.showStorageError("تعذر تحميل القائمة. حاول مرة أخرى.")
@@ -73,9 +81,9 @@ class ListViewController: UIViewController {
 
             do {
                 if let idNumber {
-                    try await PersonStore.shared.delete(idNumber: idNumber)
+                    try await FirebaseService.shared.delete(idNumber: idNumber)
                 } else {
-                    try await PersonStore.shared.deleteAll()
+                    try await FirebaseService.shared.deleteAll()
                 }
             } catch {
                 showStorageError("تعذر إكمال الحذف. حاول مرة أخرى.")
@@ -92,13 +100,18 @@ class ListViewController: UIViewController {
 }
 
 
-extension ListViewController: UITableViewDelegate, UITableViewDataSource{
+extension PersonListVC: UITableViewDelegate, UITableViewDataSource{
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         list.count
     }
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-       let cell = tableView.dequeueReusableCell(withIdentifier: ListTableViewCell.identifier, for: indexPath) as! ListTableViewCell
+        guard let cell = tableView.dequeueReusableCell(
+            withIdentifier: ListTableViewCell.identifier, for: indexPath
+        ) as? ListTableViewCell else {
+            assertionFailure("Unexpected list cell type")
+            return UITableViewCell()
+        }
         let person = list[indexPath.row]
         cell.configure(delegate: self, id: person.idNumber, name: person.name, order: String(indexPath.row + 1))
         cell.backgroundColor = .white
@@ -108,7 +121,7 @@ extension ListViewController: UITableViewDelegate, UITableViewDataSource{
     
 }
 
-extension ListViewController: deletePerson{
+extension PersonListVC: ListTableViewCellDelegate {
     
     func deletePerson(id: String) {
         guard loadTask == nil, !isDeleting else { return }
@@ -119,7 +132,7 @@ extension ListViewController: deletePerson{
 }
 
 
-extension ListViewController{
+extension PersonListVC{
     private func showAlert(id: String) {
            // Create the Alert Controller
            let alertController = UIAlertController(

@@ -1,12 +1,12 @@
 //
-//  ViewController.swift
+//  AddPersonVC.swift
 //  Zakat Ramadan
 //
 //  Created by yousef Elaidy on 09/02/2024.
 //
 
 import UIKit
-class ViewController: UIViewController {
+class AddPersonVC: UIViewController {
     @IBOutlet weak var Name: UITextField!
     @IBOutlet weak var IDNumber: UITextField!
     @IBOutlet weak var ValidationLabel: UILabel!
@@ -20,11 +20,16 @@ class ViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         loader.installCentered(in: view)
-        view.gestureRecognizers = .none
+        Name.delegate = self
         let dismissKeyboardTap = UITapGestureRecognizer(target: self, action: #selector(dismissMyKeyboard))
         dismissKeyboardTap.cancelsTouchesInView = false
         view.addGestureRecognizer(dismissKeyboardTap)
         IDNumber.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+    }
+
+    @IBAction private func showList(_ sender: UIButton) {
+        let list = PersonListVC(nibName: "PersonListVC", bundle: nil)
+        navigationController?.pushViewController(list, animated: true)
     }
 
     @IBAction func scanIDCard(_ sender: UIButton) {
@@ -67,7 +72,7 @@ class ViewController: UIViewController {
         guard !isSaving else { return }
         view.endEditing(true)
         duplicateCheck?.cancel()
-        guard let name = Name.text, let idNumber = NationalID.normalized(IDNumber.text ?? ""), idNumber.count == 14 else {
+        guard let name = Name.text, let idNumber = NationalID.validated(IDNumber.text ?? "") else {
             ValidationLabel.text = "ادخل رقم المستخدم صحيحا"
             return
         }
@@ -88,7 +93,7 @@ class ViewController: UIViewController {
             }
 
             do {
-                guard try await PersonStore.shared.add(name: name, idNumber: idNumber) else {
+                guard try await FirebaseService.shared.add(name: name, idNumber: idNumber) else {
                     ValidationLabel.text = "هذا المستخدم موجود بالفعل"
                     return
                 }
@@ -121,29 +126,18 @@ class ViewController: UIViewController {
         guard idNumber.count == 14 else { return }
 
         duplicateCheck = Task { [weak self] in
-            let exists = try? await PersonStore.shared.contains(idNumber: idNumber)
+            let exists = try? await FirebaseService.shared.contains(idNumber: idNumber)
             guard !Task.isCancelled, exists == true else { return }
             self?.ValidationLabel.text = "هذا المستخدم موجود بالفعل"
         }
     }
 }
 
-extension ViewController: UITextFieldDelegate {
+extension AddPersonVC: UITextFieldDelegate {
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
         if textField == Name {
             IDNumber.becomeFirstResponder()
         }
         return true
-    }
-}
-extension UIActivityIndicatorView {
-    func installCentered(in view: UIView) {
-        translatesAutoresizingMaskIntoConstraints = false
-        hidesWhenStopped = true
-        view.addSubview(self)
-        NSLayoutConstraint.activate([
-            centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            centerYAnchor.constraint(equalTo: view.centerYAnchor)
-        ])
     }
 }

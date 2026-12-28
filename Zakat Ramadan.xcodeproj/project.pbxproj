@@ -7,39 +7,60 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		077505537657A4F908855894 /* PersonRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E2B05E580CC5E321DB5B662 /* PersonRecord.swift */; };
+		0CCBCE11005B1845E00760E7 /* FirebaseService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9962BAA2EFA2CC0E6B8CE6D5 /* FirebaseService.swift */; };
+		21623B2265D5BEB7E05FB1F7 /* PersonRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E2B05E580CC5E321DB5B662 /* PersonRecord.swift */; };
 		3A55307E30CF602A0023E107 /* SplashViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A55307D30CF602A0023E107 /* SplashViewController.swift */; };
 		3A8E64E730CF46A8004DDE9D /* IDCardScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8E64E630CF46A8004DDE9D /* IDCardScanner.swift */; };
 		3AD1C77B30CF35D90087CD70 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3AD1C77A30CF35D90087CD70 /* GoogleService-Info.plist */; };
-		9275973A2B7BCE2300DD2C6B /* ListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927597392B7BCE2300DD2C6B /* ListViewController.swift */; };
+		64DAF09584D78377748F6BAD /* PersonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26472C218FCE49B5CCFC093A /* PersonTests.swift */; };
+		678BB205D19297E13D955850 /* PersonListVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = DC211260FC59526272055CF4 /* PersonListVC.xib */; };
+		7086913F3E036C1C2C430385 /* IDCardTextParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A27C0FB85A8B92AA6E7DB58F /* IDCardTextParser.swift */; };
+		9275973A2B7BCE2300DD2C6B /* PersonListVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927597392B7BCE2300DD2C6B /* PersonListVC.swift */; };
 		9275973D2B7BD10A00DD2C6B /* ListTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9275973C2B7BD10A00DD2C6B /* ListTableViewCell.swift */; };
 		92997D112B7E510B00DDF19C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 92997D102B7E510B00DDF19C /* Assets.xcassets */; };
 		92CBD9B62B76C01C004C9453 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92CBD9B52B76C01C004C9453 /* AppDelegate.swift */; };
 		92CBD9B82B76C01C004C9453 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92CBD9B72B76C01C004C9453 /* SceneDelegate.swift */; };
-		92CBD9BA2B76C01C004C9453 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92CBD9B92B76C01C004C9453 /* ViewController.swift */; };
-		92CBD9BD2B76C01C004C9453 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 92CBD9BB2B76C01C004C9453 /* Main.storyboard */; };
+		92CBD9BA2B76C01C004C9453 /* AddPersonVC.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92CBD9B92B76C01C004C9453 /* AddPersonVC.swift */; };
 		92CBD9C02B76C01C004C9453 /* Zakat_Ramadan.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 92CBD9BE2B76C01C004C9453 /* Zakat_Ramadan.xcdatamodeld */; };
 		92CBD9C52B76C01E004C9453 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 92CBD9C32B76C01E004C9453 /* LaunchScreen.storyboard */; };
+		9D21B5B1025EF180550C74AB /* AddPersonVC.xib in Resources */ = {isa = PBXBuildFile; fileRef = 60F09921047FCF3430CBF7B2 /* AddPersonVC.xib */; };
+		AFFF4D20B6B8A351C8CFE7D5 /* IDCardTextParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = A27C0FB85A8B92AA6E7DB58F /* IDCardTextParser.swift */; };
+		B966E5C1F3CE9DD81468F0D6 /* SplashViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 852F69CD1EC2DD15F4C921EC /* SplashViewController.xib */; };
+		D66E455DAA26F2B27E2BC800 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 23F9485C054EDCDC5746D6C3 /* Foundation.framework */; };
+		DE61129619228774D278C878 /* UIActivityIndicatorView+Layout.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEEFD4E0BC823BAFC31522DC /* UIActivityIndicatorView+Layout.swift */; };
+		F1A254B4E838F21FF371BBB7 /* ListTableViewCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = E4140527D6B62D63F788E7E7 /* ListTableViewCell.xib */; };
 		F2A542937D6919177159D08C /* Pods_Zakat_Ramadan.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0FA44A28FFB668626501D19B /* Pods_Zakat_Ramadan.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		0FA44A28FFB668626501D19B /* Pods_Zakat_Ramadan.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Zakat_Ramadan.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		23F9485C054EDCDC5746D6C3 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		26472C218FCE49B5CCFC093A /* PersonTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PersonTests.swift; sourceTree = "<group>"; };
+		3872337B57E2316CC9F35DB5 /* ZakatRamadanTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZakatRamadanTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3A55307D30CF602A0023E107 /* SplashViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashViewController.swift; sourceTree = "<group>"; };
 		3A8E64E630CF46A8004DDE9D /* IDCardScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDCardScanner.swift; sourceTree = "<group>"; };
 		3AD1C77A30CF35D90087CD70 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		4CF14A41845FEB419FC9F109 /* Pods-Zakat Ramadan.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Zakat Ramadan.debug.xcconfig"; path = "Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan.debug.xcconfig"; sourceTree = "<group>"; };
+		60F09921047FCF3430CBF7B2 /* AddPersonVC.xib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.xib; path = AddPersonVC.xib; sourceTree = "<group>"; };
+		852F69CD1EC2DD15F4C921EC /* SplashViewController.xib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.xib; path = SplashViewController.xib; sourceTree = "<group>"; };
 		8644EE5480FF29F96BBBB685 /* Pods-Zakat Ramadan.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Zakat Ramadan.release.xcconfig"; path = "Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan.release.xcconfig"; sourceTree = "<group>"; };
-		927597392B7BCE2300DD2C6B /* ListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewController.swift; sourceTree = "<group>"; };
+		8E2B05E580CC5E321DB5B662 /* PersonRecord.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PersonRecord.swift; sourceTree = "<group>"; };
+		927597392B7BCE2300DD2C6B /* PersonListVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PersonListVC.swift; sourceTree = "<group>"; };
 		9275973C2B7BD10A00DD2C6B /* ListTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListTableViewCell.swift; sourceTree = "<group>"; };
 		92997D102B7E510B00DDF19C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		92CBD9B22B76C01B004C9453 /* Zakat Ramadan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Zakat Ramadan.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		92CBD9B52B76C01C004C9453 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		92CBD9B72B76C01C004C9453 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		92CBD9B92B76C01C004C9453 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewController.swift; sourceTree = "<group>"; };
-		92CBD9BC2B76C01C004C9453 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
+		92CBD9B92B76C01C004C9453 /* AddPersonVC.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddPersonVC.swift; sourceTree = "<group>"; };
 		92CBD9BF2B76C01C004C9453 /* Zakat_Ramadan.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Zakat_Ramadan.xcdatamodel; sourceTree = "<group>"; };
 		92CBD9C42B76C01E004C9453 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		92CBD9C62B76C01E004C9453 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9962BAA2EFA2CC0E6B8CE6D5 /* FirebaseService.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FirebaseService.swift; sourceTree = "<group>"; };
+		A27C0FB85A8B92AA6E7DB58F /* IDCardTextParser.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = IDCardTextParser.swift; sourceTree = "<group>"; };
+		DC211260FC59526272055CF4 /* PersonListVC.xib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.xib; path = PersonListVC.xib; sourceTree = "<group>"; };
+		E4140527D6B62D63F788E7E7 /* ListTableViewCell.xib */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = file.xib; path = ListTableViewCell.xib; sourceTree = "<group>"; };
+		EEEFD4E0BC823BAFC31522DC /* UIActivityIndicatorView+Layout.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = "UIActivityIndicatorView+Layout.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -48,6 +69,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				F2A542937D6919177159D08C /* Pods_Zakat_Ramadan.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7F0BE104B29A6E68C05032F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D66E455DAA26F2B27E2BC800 /* Foundation.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -63,10 +92,28 @@
 			path = Pods;
 			sourceTree = "<group>";
 		};
+		633A2577C061FA8C976EA2B3 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				23F9485C054EDCDC5746D6C3 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		885A6F3A075731A4D4631744 /* ZakatRamadanTests */ = {
+			isa = PBXGroup;
+			children = (
+				26472C218FCE49B5CCFC093A /* PersonTests.swift */,
+			);
+			name = ZakatRamadanTests;
+			path = ZakatRamadanTests;
+			sourceTree = "<group>";
+		};
 		9275973B2B7BD0D400DD2C6B /* Cell */ = {
 			isa = PBXGroup;
 			children = (
 				9275973C2B7BD10A00DD2C6B /* ListTableViewCell.swift */,
+				E4140527D6B62D63F788E7E7 /* ListTableViewCell.xib */,
 			);
 			path = Cell;
 			sourceTree = "<group>";
@@ -75,7 +122,6 @@
 			isa = PBXGroup;
 			children = (
 				92CBD9C32B76C01E004C9453 /* LaunchScreen.storyboard */,
-				92CBD9BB2B76C01C004C9453 /* Main.storyboard */,
 				92997D102B7E510B00DDF19C /* Assets.xcassets */,
 			);
 			path = StoryBoard;
@@ -88,6 +134,7 @@
 				92CBD9B32B76C01B004C9453 /* Products */,
 				356CBA3A89BEBF88D683B404 /* Pods */,
 				C7D08D8F3098D26C61781766 /* Frameworks */,
+				885A6F3A075731A4D4631744 /* ZakatRamadanTests */,
 			);
 			sourceTree = "<group>";
 		};
@@ -95,6 +142,7 @@
 			isa = PBXGroup;
 			children = (
 				92CBD9B22B76C01B004C9453 /* Zakat Ramadan.app */,
+				3872337B57E2316CC9F35DB5 /* ZakatRamadanTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -108,6 +156,8 @@
 				92CBD9D12B76C9EA004C9453 /* Controller */,
 				92CBD9C62B76C01E004C9453 /* Info.plist */,
 				3AD1C77A30CF35D90087CD70 /* GoogleService-Info.plist */,
+				C8B4B7F4B4B2DE34520FE5C3 /* Model */,
+				BC498C39C6A0E22926058460 /* Service */,
 			);
 			path = "Zakat Ramadan";
 			sourceTree = "<group>";
@@ -132,8 +182,8 @@
 		92CBD9D12B76C9EA004C9453 /* Controller */ = {
 			isa = PBXGroup;
 			children = (
-				92CBD9B92B76C01C004C9453 /* ViewController.swift */,
-				927597392B7BCE2300DD2C6B /* ListViewController.swift */,
+				92CBD9B92B76C01C004C9453 /* AddPersonVC.swift */,
+				927597392B7BCE2300DD2C6B /* PersonListVC.swift */,
 				3A8E64E630CF46A8004DDE9D /* IDCardScanner.swift */,
 				3A55307D30CF602A0023E107 /* SplashViewController.swift */,
 			);
@@ -145,21 +195,62 @@
 			children = (
 				9275973B2B7BD0D400DD2C6B /* Cell */,
 				92997D0D2B7E48B800DDF19C /* StoryBoard */,
+				EEEFD4E0BC823BAFC31522DC /* UIActivityIndicatorView+Layout.swift */,
+				60F09921047FCF3430CBF7B2 /* AddPersonVC.xib */,
+				852F69CD1EC2DD15F4C921EC /* SplashViewController.xib */,
+				DC211260FC59526272055CF4 /* PersonListVC.xib */,
 			);
 			path = View;
+			sourceTree = "<group>";
+		};
+		BC498C39C6A0E22926058460 /* Service */ = {
+			isa = PBXGroup;
+			children = (
+				9962BAA2EFA2CC0E6B8CE6D5 /* FirebaseService.swift */,
+			);
+			name = Service;
+			path = Service;
 			sourceTree = "<group>";
 		};
 		C7D08D8F3098D26C61781766 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				0FA44A28FFB668626501D19B /* Pods_Zakat_Ramadan.framework */,
+				633A2577C061FA8C976EA2B3 /* iOS */,
 			);
 			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C8B4B7F4B4B2DE34520FE5C3 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				8E2B05E580CC5E321DB5B662 /* PersonRecord.swift */,
+				A27C0FB85A8B92AA6E7DB58F /* IDCardTextParser.swift */,
+			);
+			name = Model;
+			path = Model;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		5FF425F95DEB8E17C4B5C8D9 /* ZakatRamadanTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2E1B2052C2A3675CDB46BBBD /* Build configuration list for PBXNativeTarget "ZakatRamadanTests" */;
+			buildPhases = (
+				22B1B038FB1EBE9A74021E76 /* Sources */,
+				C7F0BE104B29A6E68C05032F /* Frameworks */,
+				4F7EE4F7169ABF8B3717EAA0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZakatRamadanTests;
+			productName = ZakatRamadanTests;
+			productReference = 3872337B57E2316CC9F35DB5 /* ZakatRamadanTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		92CBD9B12B76C01B004C9453 /* Zakat Ramadan */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 92CBD9C92B76C01E004C9453 /* Build configuration list for PBXNativeTarget "Zakat Ramadan" */;
@@ -208,11 +299,19 @@
 			projectRoot = "";
 			targets = (
 				92CBD9B12B76C01B004C9453 /* Zakat Ramadan */,
+				5FF425F95DEB8E17C4B5C8D9 /* ZakatRamadanTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		4F7EE4F7169ABF8B3717EAA0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		92CBD9B02B76C01B004C9453 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -220,7 +319,10 @@
 				92CBD9C52B76C01E004C9453 /* LaunchScreen.storyboard in Resources */,
 				3AD1C77B30CF35D90087CD70 /* GoogleService-Info.plist in Resources */,
 				92997D112B7E510B00DDF19C /* Assets.xcassets in Resources */,
-				92CBD9BD2B76C01C004C9453 /* Main.storyboard in Resources */,
+				9D21B5B1025EF180550C74AB /* AddPersonVC.xib in Resources */,
+				B966E5C1F3CE9DD81468F0D6 /* SplashViewController.xib in Resources */,
+				678BB205D19297E13D955850 /* PersonListVC.xib in Resources */,
+				F1A254B4E838F21FF371BBB7 /* ListTableViewCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -273,32 +375,38 @@
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		22B1B038FB1EBE9A74021E76 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7086913F3E036C1C2C430385 /* IDCardTextParser.swift in Sources */,
+				21623B2265D5BEB7E05FB1F7 /* PersonRecord.swift in Sources */,
+				64DAF09584D78377748F6BAD /* PersonTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		92CBD9AE2B76C01B004C9453 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				92CBD9C02B76C01C004C9453 /* Zakat_Ramadan.xcdatamodeld in Sources */,
-				92CBD9BA2B76C01C004C9453 /* ViewController.swift in Sources */,
+				92CBD9BA2B76C01C004C9453 /* AddPersonVC.swift in Sources */,
 				92CBD9B62B76C01C004C9453 /* AppDelegate.swift in Sources */,
-				9275973A2B7BCE2300DD2C6B /* ListViewController.swift in Sources */,
+				9275973A2B7BCE2300DD2C6B /* PersonListVC.swift in Sources */,
 				92CBD9B82B76C01C004C9453 /* SceneDelegate.swift in Sources */,
 				9275973D2B7BD10A00DD2C6B /* ListTableViewCell.swift in Sources */,
 				3A8E64E730CF46A8004DDE9D /* IDCardScanner.swift in Sources */,
 				3A55307E30CF602A0023E107 /* SplashViewController.swift in Sources */,
+				077505537657A4F908855894 /* PersonRecord.swift in Sources */,
+				0CCBCE11005B1845E00760E7 /* FirebaseService.swift in Sources */,
+				DE61129619228774D278C878 /* UIActivityIndicatorView+Layout.swift in Sources */,
+				AFFF4D20B6B8A351C8CFE7D5 /* IDCardTextParser.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXVariantGroup section */
-		92CBD9BB2B76C01C004C9453 /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				92CBD9BC2B76C01C004C9453 /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
 		92CBD9C32B76C01E004C9453 /* LaunchScreen.storyboard */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -310,6 +418,33 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
+		6085CC909F568C840A57BECF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				PRODUCT_BUNDLE_IDENTIFIER = "yousef.Zakat-Ramadan.Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		919D5CBEE9CD3EC57C8390F9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.2;
+				PRODUCT_BUNDLE_IDENTIFIER = "yousef.Zakat-Ramadan.Tests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
 		92CBD9C72B76C01E004C9453 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -438,7 +573,6 @@
 				INFOPLIST_FILE = "Zakat Ramadan/Info.plist";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -472,7 +606,6 @@
 				INFOPLIST_FILE = "Zakat Ramadan/Info.plist";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
-				INFOPLIST_KEY_UIMainStoryboardFile = Main;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -495,6 +628,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		2E1B2052C2A3675CDB46BBBD /* Build configuration list for PBXNativeTarget "ZakatRamadanTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6085CC909F568C840A57BECF /* Release */,
+				919D5CBEE9CD3EC57C8390F9 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		92CBD9AD2B76C01B004C9453 /* Build configuration list for PBXProject "Zakat Ramadan" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

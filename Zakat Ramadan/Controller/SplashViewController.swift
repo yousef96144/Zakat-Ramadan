@@ -10,11 +10,10 @@ final class SplashViewController: UIViewController {
         transitionTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(1.5))
             guard !Task.isCancelled, let self,
-                  let window = view.window,
-                  let home = storyboard?.instantiateViewController(withIdentifier: "HomeNavigationController")
-            else { return }
+                  let window = view.window else { return }
 
-            window.rootViewController = home
+            let home = AddPersonVC(nibName: "AddPersonVC", bundle: nil)
+            window.rootViewController = UINavigationController(rootViewController: home)
         }
     }
 
