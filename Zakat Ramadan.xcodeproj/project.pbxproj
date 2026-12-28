@@ -7,7 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		2E228FD2F2DB92F59A06B64D /* Pods_Zakat_Ramadan.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 264CC331883380138262A0DB /* Pods_Zakat_Ramadan.framework */; };
+		3A55307E30CF602A0023E107 /* SplashViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A55307D30CF602A0023E107 /* SplashViewController.swift */; };
+		3A8E64E730CF46A8004DDE9D /* IDCardScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A8E64E630CF46A8004DDE9D /* IDCardScanner.swift */; };
+		3AD1C77B30CF35D90087CD70 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3AD1C77A30CF35D90087CD70 /* GoogleService-Info.plist */; };
 		9275973A2B7BCE2300DD2C6B /* ListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 927597392B7BCE2300DD2C6B /* ListViewController.swift */; };
 		9275973D2B7BD10A00DD2C6B /* ListTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9275973C2B7BD10A00DD2C6B /* ListTableViewCell.swift */; };
 		92997D112B7E510B00DDF19C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 92997D102B7E510B00DDF19C /* Assets.xcassets */; };
@@ -17,12 +19,16 @@
 		92CBD9BD2B76C01C004C9453 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 92CBD9BB2B76C01C004C9453 /* Main.storyboard */; };
 		92CBD9C02B76C01C004C9453 /* Zakat_Ramadan.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 92CBD9BE2B76C01C004C9453 /* Zakat_Ramadan.xcdatamodeld */; };
 		92CBD9C52B76C01E004C9453 /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 92CBD9C32B76C01E004C9453 /* LaunchScreen.storyboard */; };
+		F2A542937D6919177159D08C /* Pods_Zakat_Ramadan.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0FA44A28FFB668626501D19B /* Pods_Zakat_Ramadan.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		264CC331883380138262A0DB /* Pods_Zakat_Ramadan.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Zakat_Ramadan.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		28F0753E726D8BAB0B2E1EED /* Pods-Zakat Ramadan.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Zakat Ramadan.debug.xcconfig"; path = "Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan.debug.xcconfig"; sourceTree = "<group>"; };
-		3D33A9C33899E40252DBA6D6 /* Pods-Zakat Ramadan.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Zakat Ramadan.release.xcconfig"; path = "Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan.release.xcconfig"; sourceTree = "<group>"; };
+		0FA44A28FFB668626501D19B /* Pods_Zakat_Ramadan.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Zakat_Ramadan.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A55307D30CF602A0023E107 /* SplashViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashViewController.swift; sourceTree = "<group>"; };
+		3A8E64E630CF46A8004DDE9D /* IDCardScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IDCardScanner.swift; sourceTree = "<group>"; };
+		3AD1C77A30CF35D90087CD70 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		4CF14A41845FEB419FC9F109 /* Pods-Zakat Ramadan.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Zakat Ramadan.debug.xcconfig"; path = "Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan.debug.xcconfig"; sourceTree = "<group>"; };
+		8644EE5480FF29F96BBBB685 /* Pods-Zakat Ramadan.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Zakat Ramadan.release.xcconfig"; path = "Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan.release.xcconfig"; sourceTree = "<group>"; };
 		927597392B7BCE2300DD2C6B /* ListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListViewController.swift; sourceTree = "<group>"; };
 		9275973C2B7BD10A00DD2C6B /* ListTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListTableViewCell.swift; sourceTree = "<group>"; };
 		92997D102B7E510B00DDF19C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -41,7 +47,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2E228FD2F2DB92F59A06B64D /* Pods_Zakat_Ramadan.framework in Frameworks */,
+				F2A542937D6919177159D08C /* Pods_Zakat_Ramadan.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -51,8 +57,8 @@
 		356CBA3A89BEBF88D683B404 /* Pods */ = {
 			isa = PBXGroup;
 			children = (
-				28F0753E726D8BAB0B2E1EED /* Pods-Zakat Ramadan.debug.xcconfig */,
-				3D33A9C33899E40252DBA6D6 /* Pods-Zakat Ramadan.release.xcconfig */,
+				4CF14A41845FEB419FC9F109 /* Pods-Zakat Ramadan.debug.xcconfig */,
+				8644EE5480FF29F96BBBB685 /* Pods-Zakat Ramadan.release.xcconfig */,
 			);
 			path = Pods;
 			sourceTree = "<group>";
@@ -81,7 +87,7 @@
 				92CBD9B42B76C01B004C9453 /* Zakat Ramadan */,
 				92CBD9B32B76C01B004C9453 /* Products */,
 				356CBA3A89BEBF88D683B404 /* Pods */,
-				F81607646A8D55E914305497 /* Frameworks */,
+				C7D08D8F3098D26C61781766 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -101,6 +107,7 @@
 				92CBD9D22B76C9FF004C9453 /* View */,
 				92CBD9D12B76C9EA004C9453 /* Controller */,
 				92CBD9C62B76C01E004C9453 /* Info.plist */,
+				3AD1C77A30CF35D90087CD70 /* GoogleService-Info.plist */,
 			);
 			path = "Zakat Ramadan";
 			sourceTree = "<group>";
@@ -127,6 +134,8 @@
 			children = (
 				92CBD9B92B76C01C004C9453 /* ViewController.swift */,
 				927597392B7BCE2300DD2C6B /* ListViewController.swift */,
+				3A8E64E630CF46A8004DDE9D /* IDCardScanner.swift */,
+				3A55307D30CF602A0023E107 /* SplashViewController.swift */,
 			);
 			path = Controller;
 			sourceTree = "<group>";
@@ -140,10 +149,10 @@
 			path = View;
 			sourceTree = "<group>";
 		};
-		F81607646A8D55E914305497 /* Frameworks */ = {
+		C7D08D8F3098D26C61781766 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				264CC331883380138262A0DB /* Pods_Zakat_Ramadan.framework */,
+				0FA44A28FFB668626501D19B /* Pods_Zakat_Ramadan.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -155,11 +164,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 92CBD9C92B76C01E004C9453 /* Build configuration list for PBXNativeTarget "Zakat Ramadan" */;
 			buildPhases = (
-				046E3156DDCB2271DCD90858 /* [CP] Check Pods Manifest.lock */,
+				01B327A075F3EC7B1BFE6551 /* [CP] Check Pods Manifest.lock */,
 				92CBD9AE2B76C01B004C9453 /* Sources */,
 				92CBD9AF2B76C01B004C9453 /* Frameworks */,
 				92CBD9B02B76C01B004C9453 /* Resources */,
-				17BF62F0EB264072A2BDE18B /* [CP] Embed Pods Frameworks */,
+				8722F4917BB3389A4888E5A9 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -209,6 +218,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				92CBD9C52B76C01E004C9453 /* LaunchScreen.storyboard in Resources */,
+				3AD1C77B30CF35D90087CD70 /* GoogleService-Info.plist in Resources */,
 				92997D112B7E510B00DDF19C /* Assets.xcassets in Resources */,
 				92CBD9BD2B76C01C004C9453 /* Main.storyboard in Resources */,
 			);
@@ -217,7 +227,7 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		046E3156DDCB2271DCD90858 /* [CP] Check Pods Manifest.lock */ = {
+		01B327A075F3EC7B1BFE6551 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -239,25 +249,25 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
-		17BF62F0EB264072A2BDE18B /* [CP] Embed Pods Frameworks */ = {
+		8722F4917BB3389A4888E5A9 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 			);
 			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan-resources-${CONFIGURATION}-input-files.xcfilelist",
 			);
 			inputPaths = (
 			);
-			name = "[CP] Embed Pods Frameworks";
+			name = "[CP] Copy Pods Resources";
 			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+				"${PODS_ROOT}/Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan-resources-${CONFIGURATION}-output-files.xcfilelist",
 			);
 			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan-frameworks.sh\"\n";
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Zakat Ramadan/Pods-Zakat Ramadan-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
 /* End PBXShellScriptBuildPhase section */
@@ -273,6 +283,8 @@
 				9275973A2B7BCE2300DD2C6B /* ListViewController.swift in Sources */,
 				92CBD9B82B76C01C004C9453 /* SceneDelegate.swift in Sources */,
 				9275973D2B7BD10A00DD2C6B /* ListTableViewCell.swift in Sources */,
+				3A8E64E730CF46A8004DDE9D /* IDCardScanner.swift in Sources */,
+				3A55307E30CF602A0023E107 /* SplashViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -414,12 +426,13 @@
 		};
 		92CBD9CA2B76C01E004C9453 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 28F0753E726D8BAB0B2E1EED /* Pods-Zakat Ramadan.debug.xcconfig */;
+			baseConfigurationReference = 4CF14A41845FEB419FC9F109 /* Pods-Zakat Ramadan.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Zakat Ramadan/Zakat Ramadan.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.3;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 97997FGA7A;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Zakat Ramadan/Info.plist";
@@ -447,12 +460,13 @@
 		};
 		92CBD9CB2B76C01E004C9453 /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 3D33A9C33899E40252DBA6D6 /* Pods-Zakat Ramadan.release.xcconfig */;
+			baseConfigurationReference = 8644EE5480FF29F96BBBB685 /* Pods-Zakat Ramadan.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Zakat Ramadan/Zakat Ramadan.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1.3;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = 97997FGA7A;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Zakat Ramadan/Info.plist";

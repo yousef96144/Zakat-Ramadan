@@ -6,84 +6,89 @@
 //
 
 import UIKit
-import CoreData
 class ListViewController: UIViewController {
 
-    let context=(UIApplication.shared.delegate as! AppDelegate).persistentContainer.viewContext
+    private var loadTask: Task<Void, Never>?
+    private var isDeleting = false
+    private let loader = UIActivityIndicatorView(style: .large)
 
     @IBOutlet weak var ListTableView: UITableView!
     @IBOutlet weak var totalLabel: UILabel!
     
-    var list = [Persons]()
+    private var list: [PersonRecord] = []
 
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        loader.installCentered(in: view)
         ListTableView.delegate = self
         ListTableView.dataSource = self
-        loaddata()
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        loadPeople()
     }
     
     @IBAction func rightBarButtonItem(_ sender: UIBarButtonItem) {
+        guard loadTask == nil, !isDeleting else { return }
         self.showAlert()
     }
     
     
-    func loaddata(with request:NSFetchRequest<Persons>=Persons.fetchRequest()){
-        do{
-            request.sortDescriptors=[NSSortDescriptor(key: "name", ascending: true)]
-            list = try context.fetch(request)
-            totalLabel.text = String(list.count)
-            ListTableView.reloadData()
-
-        }catch{
-            print("fetching error!\(error)")
-
-        }
-    }
-    
-    func delete(byID idNumber: String) {
-        let fetchRequest: NSFetchRequest<Persons> = Persons.fetchRequest()
-        fetchRequest.predicate = NSPredicate(format: "idnumber == %@", idNumber)
-        
-        do {
-            let results = try context.fetch(fetchRequest)
-            if let personToDelete = results.first {
-                context.delete(personToDelete)
-                try context.save()
-                loaddata()
-            } else {
-                print("No person found with id \(idNumber).")
+    private func loadPeople() {
+        guard !isDeleting else { return }
+        loadTask?.cancel()
+        loader.startAnimating()
+        loadTask = Task { [weak self] in
+            defer {
+                if !Task.isCancelled {
+                    self?.loadTask = nil
+                    self?.loader.stopAnimating()
+                }
             }
-        } catch {
-            print("Failed to delete person: \(error.localizedDescription)")
+            do {
+                let people = try await PersonStore.shared.fetchPeople()
+                guard !Task.isCancelled, let self else { return }
+                list = people
+                totalLabel.text = String(people.count)
+                ListTableView.reloadData()
+            } catch {
+                guard !Task.isCancelled else { return }
+                self?.showStorageError("تعذر تحميل القائمة. حاول مرة أخرى.")
+            }
         }
     }
 
-    
-    func delete() {
-        guard let persistentStoreCoordinator = context.persistentStoreCoordinator else{return}
-           
-           for entity in persistentStoreCoordinator.managedObjectModel.entities {
-               let fetchRequest = NSFetchRequest<NSFetchRequestResult>(entityName: entity.name!)
-               let deleteRequest = NSBatchDeleteRequest(fetchRequest: fetchRequest)
-               
-               do {
-                   try context.execute(deleteRequest)
-               } catch {
-                   print("Failed to delete \(entity.name!): \(error.localizedDescription)")
-               }
-           }
-           
-           do {
-               try context.save()
-               loaddata()
-               print("All Core Data entities deleted successfully")
-           } catch {
-               print("Failed to save after deletion: \(error.localizedDescription)")
-           }
+    private func deletePeople(idNumber: String? = nil) {
+        guard !isDeleting else { return }
+        isDeleting = true
+        loader.startAnimating()
+
+        Task {
+            defer {
+                isDeleting = false
+                loadPeople()
+            }
+
+            do {
+                if let idNumber {
+                    try await PersonStore.shared.delete(idNumber: idNumber)
+                } else {
+                    try await PersonStore.shared.deleteAll()
+                }
+            } catch {
+                showStorageError("تعذر إكمال الحذف. حاول مرة أخرى.")
+            }
+        }
     }
 
+    private func showStorageError(_ message: String) {
+        guard viewIfLoaded?.window != nil, presentedViewController == nil else { return }
+        let alert = UIAlertController(title: "انتبه", message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "موافق", style: .default))
+        present(alert, animated: true)
+    }
 }
 
 
@@ -94,8 +99,8 @@ extension ListViewController: UITableViewDelegate, UITableViewDataSource{
     
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
        let cell = tableView.dequeueReusableCell(withIdentifier: ListTableViewCell.identifier, for: indexPath) as! ListTableViewCell
-        guard let id =  list[indexPath.row].idnumber , let name = list[indexPath.row].name   else{return cell}
-        cell.configure(delegate: self, id: id, name: name, order: String(indexPath.row + 1))
+        let person = list[indexPath.row]
+        cell.configure(delegate: self, id: person.idNumber, name: person.name, order: String(indexPath.row + 1))
         cell.backgroundColor = .white
         return cell
     }
@@ -106,6 +111,7 @@ extension ListViewController: UITableViewDelegate, UITableViewDataSource{
 extension ListViewController: deletePerson{
     
     func deletePerson(id: String) {
+        guard loadTask == nil, !isDeleting else { return }
         showAlert(id: id)
     }
     
@@ -124,7 +130,7 @@ extension ListViewController{
            
            // Add an Action for Dismissal
            let dismissAction = UIAlertAction(title: "موافق", style: .default) { _ in
-               self.delete(byID: id)
+               self.deletePeople(idNumber: id)
                print("OK button tapped")
            }
            
@@ -151,7 +157,7 @@ extension ListViewController{
            
            // Add an Action for Dismissal
            let dismissAction = UIAlertAction(title: "موافق", style: .default) { _ in
-               self.delete()
+               self.deletePeople()
                print("OK button tapped")
            }
            
